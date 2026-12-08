@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id" style="background-color:#030a06;color:#ecfdf5;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C4CREATOR</title>
+    <meta name="description" content="C4CREATOR Web3 Mini App — Mining C4C (Solana SPL, Wajib Konek Dompet), Mode User & Buyer Social Marketplace." />
+    <meta property="og:title" content="C4CREATOR" />
+    <meta property="og:description" content="C4CREATOR Web3 Mini App — Mining C4C (Solana SPL, Wajib Konek Dompet), Mode User & Buyer Social Marketplace." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./pwa-512x512.png" />
+
+    <!-- PWA & Mobile Web App Meta (iOS Safari + Chromium Compliant) -->
+    <meta name="theme-color" content="#030a06" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="C4CREATOR" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
+    <link rel="shortcut icon" href="./pwa-192x192.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Telegram Mini App WebApp SDK (async so CDN never blocks boot) -->
+    <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+    <script type="module" crossorigin src="./index-DYS9gXu_.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-D_Qe5Ko6.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body style="background-color:#030a06;color:#ecfdf5;margin:0;" class="bg-[#030a06] text-emerald-50 antialiased selection:bg-emerald-400 selection:text-emerald-950 min-h-screen">
+    <div id="root">
+      <div id="c4c-boot-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:#030a06;color:#ecfdf5;text-align:center;">
+        <div style="max-width:440px;width:100%;background:#07170e;border:1px solid rgba(52,211,153,0.3);box-shadow:0 6px 0 0 #041d11,0 16px 32px rgba(0,255,136,0.16);border-radius:20px;padding:24px;">
+          <img src="./pwa-192x192.png" alt="C4CREATOR Logo" style="width:72px;height:72px;margin:0 auto 12px;display:block;border-radius:9999px;object-fit:contain;" />
+          <div style="font-weight:700;font-size:18px;color:#4ade80;margin-bottom:8px;">C4CREATOR</div>
+          <div id="c4c-boot-msg" style="font-size:13px;color:#a7f3d0;line-height:1.6;">Memuat aplikasi...</div>
+          <div id="c4c-boot-help" style="display:none;margin-top:16px;text-align:left;font-size:12px;color:#d1fae5;background:#030a06;border:1px solid #065f46;border-radius:12px;padding:12px;line-height:1.6;word-break:break-word;"></div>
+          <button id="c4c-boot-reset" type="button" style="display:none;margin-top:14px;width:100%;padding:10px 14px;border:none;border-radius:10px;background:#22c55e;color:#02130a;font-weight:700;font-size:13px;cursor:pointer;">Reset Cache &amp; Muat Ulang</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var bootShown = false;
+        function showBootError(detail) {
+          if (bootShown) return;
+          var screen = document.getElementById('c4c-boot-screen');
+          if (!screen) return;
+          bootShown = true;
+          var msg = document.getElementById('c4c-boot-msg');
+          var help = document.getElementById('c4c-boot-help');
+          var btn = document.getElementById('c4c-boot-reset');
+          if (msg) msg.textContent = 'Aplikasi belum berhasil dimuat.';
+          if (help) {
+            help.style.display = 'block';
+            help.textContent = detail;
+          }
+          if (btn) {
+            btn.style.display = 'block';
+            btn.onclick = function () {
+              var tasks = [];
+              if ('serviceWorker' in navigator) {
+                tasks.push(
+                  navigator.serviceWorker.getRegistrations().then(function (regs) {
+                    return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                  })
+                );
+              }
+              if ('caches' in window) {
+                tasks.push(
+                  caches.keys().then(function (keys) {
+                    return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                  })
+                );
+              }
+              Promise.all(tasks).finally(function () {
+                window.location.reload();
+              });
+            };
+          }
+        }
+        window.addEventListener('error', function (e) {
+          if (!document.getElementById('c4c-boot-screen')) return;
+          var target = e && e.target;
+          if (target && target.tagName === 'SCRIPT' && target.src) {
+            if (target.src.indexOf('telegram.org') !== -1) return;
+            showBootError(
+              'File skrip gagal dimuat (404/blokir): ' + target.src +
+              ' — Pastikan SEMUA file hasil ekstrak sudah di-upload ke repo GitHub (bukan hanya index.html).'
+            );
+            return;
+          }
+          if (e && e.message) {
+            showBootError('Error JS: ' + e.message + (e.filename ? ' (' + e.filename + ':' + e.lineno + ')' : ''));
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          if (!document.getElementById('c4c-boot-screen')) return;
+          var reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Promise error';
+          showBootError('Error Modul: ' + reason);
+        });
+        setTimeout(function () {
+          if (!document.getElementById('c4c-boot-screen')) return;
+          if (window.location.protocol === 'file:') {
+            showBootError('File dibuka langsung dari penyimpanan (file://). Upload ke GitHub Pages (https://) agar browser mengizinkan skrip modul.');
+            return;
+          }
+          var modScript = document.querySelector('script[type="module"][src]');
+          if (modScript) {
+            var srcAttr = modScript.getAttribute('src') || '';
+            if (srcAttr === '/src/main.tsx') {
+              showBootError(
+                'Repo ini menyajikan Source Code mentah tanpa build. Di GitHub buka Settings > Pages > Source lalu pilih "GitHub Actions", ATAU upload isi ZIP "Hasil Build Siap Rilis".'
+              );
+              return;
+            }
+            fetch(modScript.src, { cache: 'no-store' })
+              .then(function (r) {
+                showBootError(
+                  'Skrip utama (' + srcAttr + ') merespons HTTP ' + r.status + ' (' + (r.headers.get('content-type') || 'unknown') + ') di ' + window.location.href +
+                  '. Pastikan semua file hasil ekstrak (termasuk file .js & .css) sudah di-upload ke root repo GitHub.'
+                );
+              })
+              .catch(function (err) {
+                showBootError('Gagal mengambil ' + srcAttr + ': ' + (err && err.message ? err.message : 'Koneksi gagal'));
+              });
+          } else {
+            showBootError(
+              'Skrip inline belum selesai dijalankan di ' + window.location.href + '. Klik "Reset Cache & Muat Ulang" atau coba buka di Chrome versi terbaru.'
+            );
+          }
+        }, 9000);
+      })();
+    </script>
+  </body>
+</html>
