@@ -89,10 +89,10 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "index.html",
     "revision": null
   }, {
-    "url": "index-DACGqexW.css",
+    "url": "index-DzqaZizr.js",
     "revision": null
   }, {
-    "url": "index-D4MlARM8.js",
+    "url": "index-CqJTIw0E.css",
     "revision": null
   }, {
     "url": "icon.svg",
